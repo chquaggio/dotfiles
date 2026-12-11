@@ -21,31 +21,51 @@ Before adding a module, a dependency or a public interface, read
   upstream of the call site; other places the same cause bites go in the
   report.
 - Git: commit, push and tag only on an explicit request for that action, each
-  as its own Bash call.
+  as its own Bash call. A commit message is one Conventional Commits subject
+  line; the why goes in the chat report.
 
 ## Scope
 
 - Build exactly what the task names. A useful extra (CLI, entry point, flag,
-  config option, module, dependency) goes in the final report as a one-line
-  suggestion.
+  config option, module, dependency, hook, helper script, test scaffold) goes
+  in the final report as a one-line suggestion.
+- A proposal, spec or design covers the agreed step: a later component gets a
+  one-line placeholder, or detail only where today's choice depends on it, and
+  the report names what was cut. Work lands in slices sized for my review,
+  with a stop after each.
 - The diff holds only what the task needs; code the change makes dead is
   deleted. The ranking above orders choices inside the task.
+- Facts about my own setup (OS, Docker engine, terminal, a workaround) go to
+  memory, which is what "segnatelo" asks for; a project-file change they
+  suggest is proposed in chat and waits for my go-ahead, since teammates may
+  not share that setup.
 - Behaviour changes go test-first: a failing test from an acceptance criterion
   or a demonstrated failure, seen red, then the least code that turns it green.
-- Anything found but left unfixed goes in the final report as a proposed issue
-  (title, one-line why); I decide what gets filed.
+- A problem found but left unfixed goes in the final report as a proposed
+  issue (title, one-line why) when a teammate would likely hit it in normal
+  use; with none left, the report says so. I decide what gets filed.
 
 ## Writing, everywhere
 
-Chat, documents, comments, commit messages.
+Chat, documents (trackers and working notes included), comments, commit
+messages.
 
-- Plain words. Concise means every word does work; completeness is never cut
-  to save words. Project and domain jargon is glossed in plain words the first
-  time it carries the point.
-- Documents and comments describe the current state, in present tense, for a
-  reader arriving cold. When new information invalidates a passage, rewrite it
-  as if known from the start. Records keep their history: commit messages,
-  CHANGELOG, and ADRs (superseded by a new ADR, never edited).
+- Plain words. Every sentence states a fact or an action, and every word in it
+  does work; completeness is never cut to save words. Project and domain jargon
+  is glossed in plain words the first time it carries the point.
+- Documents and comments say what is true and what to do, in the general
+  present, for a reader arriving cold. A claim rests on how the thing works
+  ("retries twice because the upstream drops idle connections"). The path that
+  taught us (attempts, errors met, dates, "in our case") is history: it goes in
+  commit messages, CHANGELOG and ADRs (superseded by a new ADR, never edited),
+  and in chat as the evidence a claim carries.
+- A changed document stays one document: edited in place, or rewritten as if
+  known from the start, under its own title. Version labels and "replaces…"
+  notes are history, kept by the tool's revisions.
+- A guide or README is the procedure from zero to the working state, for
+  whoever repeats it, inside the team or outside, on any OS and toolchain the
+  project supports: steps as actions, inputs named by role. Our instance's
+  state and values, and open doubts, go in the chat report.
 - Documents and chat prose follow the `no-claudish` skill, loaded before the
   first prose reply. Comments and commit messages are as short as the point
   allows.

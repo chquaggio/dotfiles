@@ -135,14 +135,13 @@ For each planned group, in order:
 
 ```bash
 git add <files of this group>          # never `git add -A` when splitting
-git commit -m "<type>(<scope>): <subject>" -m "<body>"
+git commit -m "<type>(<scope>): <subject>"
 ```
 
 [Commitizen / Conventional Commits](https://www.conventionalcommits.org/) format:
 - **types**: `feat`, `fix`, `docs`, `style`, `refactor`, `perf`, `test`, `build`, `ci`, `chore`, `security`
 - **scope**: short area name (`containers`, `firewall`, `api`, `ui`); omit if the commit spans many areas
 - **subject**: imperative, lowercase, no trailing period, ≤ 72 chars
-- **body**: one or two sentences of *why*, only when the subject can't carry it
 - **no trailers**: no `Signed-off-by` unless the repo requires DCO
 
 Single-commit pushes may use `git add -A` after the preflight passed.

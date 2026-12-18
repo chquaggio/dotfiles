@@ -27,7 +27,8 @@ return {
   before_init = function(_, config)
     local python = require("config.python").venv_path(config.root_dir, "bin/python")
     if python then
-      config.settings = vim.tbl_deep_extend("force", config.settings or {}, { python = { pythonPath = python } })
+      -- Mutated in place: the client already holds this table and serves it to the server.
+      config.settings.python = vim.tbl_deep_extend("force", config.settings.python or {}, { pythonPath = python })
     end
   end,
   settings = {

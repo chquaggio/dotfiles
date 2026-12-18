@@ -27,7 +27,7 @@ export DOTFILES="${DOTFILES:-$HOME/personal/dotfiles}"
 bindkey -v
 alias vim=nvim
 (( $+commands[bat] )) && alias cat="bat -p"
-alias dps="docker ps"
+alias dps='docker ps --format "table {{.Names}} \t| {{.Image}} \t| {{.Status}} \t| {{.Ports}}"'
 
 cheat()
 {

@@ -12,6 +12,8 @@
 -- Do not set `stubPath`, even to its default: the server then warns in every project without
 -- a `typings` directory. Options that exist only in a config file (pythonVersion, strict,
 -- executionEnvironments, ...) cannot be set here.
+-- Inlay hints for variable types are off: they repeat what the code already shows. Hints for
+-- call arguments and return types stay.
 local mason_bin = vim.fn.stdpath("data") .. "/mason/bin/basedpyright-langserver"
 
 ---@type vim.lsp.Config
@@ -33,6 +35,7 @@ return {
       disableOrganizeImports = true,
       analysis = {
         typeCheckingMode = "standard",
+        inlayHints = { variableTypes = false },
         diagnosticSeverityOverrides = {
           reportUnusedImport = "none",
           reportUnusedVariable = "none",

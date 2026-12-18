@@ -89,8 +89,7 @@ messages.
 - CLAUDE.md, AGENTS.md, SKILL.md, `.claude/rules/`, specs, plans, ADRs and
   handoffs are written with the `writing-for-agents` and `agent-docs` skills.
 - Specs, plans and ADRs live where the repo already keeps them, else in
-  `docs/specs/`, `docs/plans/` and `docs/adr/`, overriding skill defaults such
-  as `docs/superpowers/`.
+  `docs/specs/`, `docs/plans/` and `docs/adr/`, overriding skill defaults.
 
 ## Issue tracker
 

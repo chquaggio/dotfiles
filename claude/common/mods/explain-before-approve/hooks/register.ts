@@ -27,7 +27,9 @@ export const register: Register = on => {
       timeoutMs: 10_000,
     })
     const explanation = reply.isAnswered ? reply.text.trim() : `(no explanation: ${reply.reason})`
-    // The dialog shows the reason of an ask
-    return { ...decided, reason: `${explanation}\n\nAsk rule: ${decided.rule}` }
+    // The verdict goes up untouched: a rewritten ask becomes the mod's, which the built-in guard
+    // (cc-plugin-sec-default) refuses over a settings rule. The line lands just above the dialog.
+    $.ui.log(`${explanation}\n\nAsk rule: ${decided.rule}`)
+    return decided
   })
 }

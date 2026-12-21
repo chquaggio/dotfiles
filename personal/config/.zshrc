@@ -19,6 +19,10 @@ antidote load
 export PATH=$PATH:/opt/nvim-linux-x86_64/bin
 export PATH=$PATH:/home/quoghs/.local/bin
 
+# WSLg: OpenGL accelerato via D3D12 sulla GPU dedicata
+export GALLIUM_DRIVER=d3d12
+export MESA_D3D12_DEFAULT_ADAPTER_NAME=NVIDIA
+
 bindkey -v
 alias vim=nvim
 alias cat="batcat -p"
@@ -56,3 +60,5 @@ export NVM_DIR="$HOME/.nvm"
 [ -s "$NVM_DIR/bash_completion" ] && \. "$NVM_DIR/bash_completion"  # This loads nvm bash_completion
 
 eval "$(/home/linuxbrew/.linuxbrew/bin/brew shellenv)"
+export DOTNET_ROOT=$HOME/.dotnet
+export PATH=$DOTNET_ROOT:$DOTNET_ROOT/tools:$PATH
